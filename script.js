@@ -4,6 +4,47 @@ const settingsButton = document.getElementById('settings');
 const launchButton = document.getElementById('launch');
 const account = document.getElementById('account');
 
+
+/* =========================
+   BACKGROUND SLIDESHOW
+========================= */
+
+const hero = document.querySelector(".hero") ||
+             document.querySelector(".background");
+
+const imagens = [
+    "fortnite-hero.png",
+    "fortnite-hero 2.png",
+    "fortnite-hero 3.png",
+    "fortnite-hero 4.png",
+];
+
+let imagemAtual = 0;
+let slideshowInterval = null;
+
+
+/* PRELOAD IMAGES */
+
+const imagensCarregadas = imagens.map((src) => {
+    const img = new Image();
+    img.src = src;
+    return img;
+});
+
+function trocarImagem() {
+    if (!hero) return;
+
+    imagemAtual = (imagemAtual + 1) % imagens.length;
+
+    hero.style.backgroundImage = `url("${imagens[imagemAtual]}")`;
+}
+
+if (hero) {
+    hero.style.backgroundImage = `url("${imagens[0]}")`;
+
+    slideshowInterval = setInterval(trocarImagem, 5000);
+}
+
 // ABRIR E FECHAR CONFIGURAÇÕES
 if (settingsButton && panel) {
     settingsButton.addEventListener('click', () => {
