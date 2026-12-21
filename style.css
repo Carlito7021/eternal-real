@@ -154,7 +154,7 @@ nav button.active:after {
     min-height: calc(100vh - 49px);
     position: relative;
     isolation: isolate;
-    background: #6fc9ed url("fortnite-hero.png") center center / cover no-repeat;
+    background: #00b7ff url("fortnite-hero.png") center center / cover no-repeat;
     display: flex;
     align-items: center;
 }
@@ -194,10 +194,10 @@ nav button.active:after {
 }
 
 h1 {
-    font-size: clamp(27px, 3vw, 38px);
-    letter-spacing: 1.5px;
+    font-size: clamp(20px, 3vw, 38px);
+    letter-spacing: 1px;
     margin: 0 0 19px;
-    font-weight: 800;
+    font-weight: 300;
 }
 
 .description {
@@ -235,8 +235,8 @@ h1 {
     border: 0;
     background: var(--green);
     color: #f7fff7;
-    font-size: 21px;
-    font-weight: 800;
+    font-size: 20px;
+    font-weight: 350;
     letter-spacing: .3px;
     cursor: pointer;
     transition: filter .2s;
@@ -329,7 +329,7 @@ nav a:hover {
 .settings {
     width: 48px;
     border: 0;
-    border-left: 1px solid rgba(0, 0, 0, .12);
+    border-left: 1px solid #7ea581);
     background: #8fbd93;
     color: white;
     font-size: 20px;
