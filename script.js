@@ -7,6 +7,7 @@ const account = document.getElementById('account');
 
 /* =========================
    BACKGROUND SLIDESHOW
+   Crossfade simples aplicado a TODAS as imagens
 ========================= */
 
 const hero = document.querySelector(".hero") ||
@@ -20,27 +21,47 @@ const imagens = [
 ];
 
 let imagemAtual = 0;
+let camadaAtiva = 0;
 let slideshowInterval = null;
 
-
-/* PRELOAD IMAGES */
-
-const imagensCarregadas = imagens.map((src) => {
-    const img = new Image();
-    img.src = src;
-    return img;
-});
-
-function trocarImagem() {
-    if (!hero) return;
-
-    imagemAtual = (imagemAtual + 1) % imagens.length;
-
-    hero.style.backgroundImage = `url("${imagens[imagemAtual]}")`;
-}
-
 if (hero) {
-    hero.style.backgroundImage = `url("${imagens[0]}")`;
+    // Cria as duas camadas sem precisar alterar o HTML.
+    const slideshow = document.createElement("div");
+    slideshow.className = "background-slideshow";
+    slideshow.setAttribute("aria-hidden", "true");
+
+    const camadas = [0, 1].map(() => {
+        const camada = document.createElement("div");
+        camada.className = "background-slide";
+        slideshow.appendChild(camada);
+        return camada;
+    });
+
+    hero.prepend(slideshow);
+
+    // Pré-carrega todas as imagens para evitar flashes durante a troca.
+    imagens.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+    });
+
+    camadas[0].style.backgroundImage = `url("${imagens[0]}")`;
+    camadas[0].classList.add("is-active");
+
+    function trocarImagem() {
+        const proximaImagem = (imagemAtual + 1) % imagens.length;
+        const proximaCamada = 1 - camadaAtiva;
+
+        camadas[proximaCamada].style.backgroundImage =
+            `url("${imagens[proximaImagem]}")`;
+
+        // A mesma transição acontece em todas as passagens: 1→2, 2→3, 3→4 e 4→1.
+        camadas[proximaCamada].classList.add("is-active");
+        camadas[camadaAtiva].classList.remove("is-active");
+
+        imagemAtual = proximaImagem;
+        camadaAtiva = proximaCamada;
+    }
 
     slideshowInterval = setInterval(trocarImagem, 5000);
 }
