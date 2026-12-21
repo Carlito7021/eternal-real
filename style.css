@@ -522,3 +522,47 @@ nav a:hover {
     background: #30343b;
     color: #fff;
 }
+
+/* SOCIAL LINKS - directly below the download button */
+.social-section {
+    width: min(340px, 100%);
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-title {
+    color: #aeb3b8;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .35px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+    opacity: .82;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.social-links a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.social-links a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
