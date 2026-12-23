@@ -1,4 +1,4 @@
-name = "eternal-real"
+name = "project-eternal-real"
 main = "worker.js"
 compatibility_date = "2026-12-19"
 
