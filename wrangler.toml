@@ -1,4 +1,4 @@
-name = "project-eternal-real"
+name = "eternal-real"
 main = "worker.js"
 compatibility_date = "2026-12-19"
 
@@ -11,6 +11,6 @@ run_worker_first = ["/auth/*", "/api/*"]
 binding = "SESSIONS"
 id = "0ca37976667f4419a06d310d3234eecb"
 
-[[r2_buckets]]
-binding = "GALLERY"
-bucket_name = "eternal-gallery"
+[[kv_namespaces]]
+binding = "GALLERY_POSTS"
+id = "SUBSTITUA_PELO_ID_DO_NOVO_KV"
