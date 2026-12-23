@@ -1,7 +1,6 @@
-name = "eternal-real"
+name = "project-eternal-real"
 main = "worker.js"
 compatibility_date = "2026-12-19"
-keep_vars = true
 
 [assets]
 directory = "."
@@ -10,4 +9,8 @@ run_worker_first = ["/auth/*", "/api/*"]
 
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "0ca37976667f4419a06d310d3234eecb"
+id = "936246cec823489fa3e6656e6f80ae29"
+
+[[r2_buckets]]
+binding = "GALLERY"
+bucket_name = "eternal-gallery"
