@@ -1,4 +1,4 @@
-name = "eternal-real"
+name = "project-eternal-real"
 main = "worker.js"
 compatibility_date = "2026-12-19"
 
@@ -10,7 +10,3 @@ run_worker_first = ["/auth/*", "/api/*"]
 [[kv_namespaces]]
 binding = "SESSIONS"
 id = "936246cec823489fa3e6656e6f80ae29"
-
-[[kv_namespaces]]
-binding = "GALLERY_POSTS"
-id = "05d0e14c75a94535a62d5fea086aaa8f"
